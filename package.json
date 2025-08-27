@@ -6,23 +6,17 @@
   "engines": {
     "vscode": "^1.91.0"
   },
-  "categories": [
-    "Other",
-    "Snippets"
-  ],
-  "keywords": [
-    "snippets",
-    "code",
-    "save",
-    "search",
-    "productivity"
-  ],
-  "activationEvents": [
-    "*"
-  ],
+  "categories": ["Other", "Snippets"],
+  "keywords": ["snippets", "code", "save", "search", "productivity"],
+  "activationEvents": ["*"],
   "main": "./out/extension.js",
   "contributes": {
     "commands": [
+      {
+        "command": "snippetly.connect",
+        "title": "Snippetly: Connect to Cloud",
+        "icon": "$(cloud)"
+      },
       {
         "command": "snippetly.saveSnippet",
         "title": "Snippetly: Save Selected Code",
@@ -71,23 +65,25 @@
       "properties": {
         "snippetly.apiUrl": {
           "type": "string",
-          "default": "http://localhost:3000/api",
-          "description": "Snippetly API URL"
+          "default": "http://localhost:3000/api/vscode",
+          "description": "Snippetly API URL (your web app URL + /api/vscode)"
         },
         "snippetly.apiKey": {
           "type": "string",
           "default": "",
-          "description": "Your Snippetly API key (optional)"
+          "description": "Your Snippetly API key from the settings page",
+          "scope": "application"
         },
-        "snippetly.useAPI": {
-          "type": "boolean",
-          "default": false,
-          "description": "Enable cloud sync with Snippetly API"
-        },
-        "snippetly.autoSync": {
-          "type": "boolean",
-          "default": true,
-          "description": "Automatically sync snippets when online"
+        "snippetly.syncMode": {
+          "type": "string",
+          "enum": ["local", "cloud", "hybrid"],
+          "default": "hybrid",
+          "description": "Storage mode: local-only, cloud-only, or hybrid (recommended)",
+          "enumDescriptions": [
+            "Store snippets only locally in VS Code",
+            "Store snippets only in Snippetly cloud",
+            "Store locally and sync with cloud (recommended)"
+          ]
         }
       }
     }
@@ -108,17 +104,19 @@
     "eslint": "^8.28.0",
     "typescript": "^4.9.3"
   },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/yourusername/snippetly-vscode"
-  },
-  "publisher": "your-publisher-name",
-  "icon": "icon.png",
-  "galleryBanner": {
-    "color": "#0066CC",
-    "theme": "dark"
-  },
   "dependencies": {
     "node-fetch": "^2.7.0"
+  },
+  "commands": [
+  {
+    "command": "snippetly.showStats",
+    "title": "Snippetly: Show Statistics",
+    "icon": "$(graph)"
+  },
+  {
+    "command": "snippetly.exportSnippets",
+    "title": "Snippetly: Export All Snippets",
+    "icon": "$(export)"
   }
+]
 }
